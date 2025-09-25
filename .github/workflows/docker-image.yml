@@ -13,10 +13,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+    - name: DockerHub Login
+      run: docker login -u ${{ secrets.DOCKER_USER }} -p ${{ secrets.DOCKER_PASSWORD }}
     - name: Code checkout
       uses: actions/checkout@v4
     - name: Build the Docker image
-      run: docker buildx build --platform=linux/amd64,linux/arm64 -t armandoherrera125/graphql-github-actions:1.0.0 .
+      run: docker buildx build -t armandoherrera125/graphql-github-actions:1.0.0 .
     - name: Push the Docker image
       run: docker push armandoherrera125/graphql-github-actions:1.0.0 
 
