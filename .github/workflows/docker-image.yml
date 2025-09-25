@@ -1,0 +1,23 @@
+name: Docker Image CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Code checkout
+      uses: actions/checkout@v4
+    - name: Build the Docker image
+      run: docker buildx build --platform=linux/amd64,linux/arm64 -t armandoherrera125/graphql-github-actions:1.0.0 .
+    - name: Push the Docker image
+      run: docker push armandoherrera125/graphql-github-actions:1.0.0 
+
+      
